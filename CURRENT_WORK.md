@@ -1,14 +1,14 @@
 # Current work — Homepage
 
-## Baseline and active scope
+## Baseline
 
-Homepage is the independent Go launchpad and shared development-policy authority for six private, noncommercial applications intended for the owner, friends and family. Read the [current merged suite policy](https://github.com/richard-mauri/homepage/blob/main/SUITE_DEVELOPMENT_POLICY.md) first. Verified integration main `6be3c1396ad5c1ff997c7830bb1fcebb62bdbd55` contains policy 1.3.0; its [CI](https://github.com/richard-mauri/homepage/actions/runs/45841939549) passed. Policy 1.4.0 remains a candidate until owner-authorized FINISH and verified merge.
+Homepage is the independent Go launchpad and shared development-policy authority for six private, noncommercial applications intended for the owner, friends and family. Read the [current merged suite policy](https://github.com/richard-mauri/homepage/blob/main/SUITE_DEVELOPMENT_POLICY.md) before development; verify the actual integration state in GitHub.
 
-[Issue #74](https://github.com/richard-mauri/homepage/issues/74), [draft PR #75](https://github.com/richard-mauri/homepage/pull/75), [branch](https://github.com/richard-mauri/homepage/tree/feature/issue-74-reconcile-suite-policy): owner authorized private-use policy and mandatory in-place documentation reconciliation, including identified Homepage contradictions. Policy explicitly blocks successful NEXT/FINISH for known documentation inconsistencies unless the owner authorizes a specific exception. README, ARCHITECTURE and DEVELOPMENT now describe verified personal/guest access, separate public supporting resources, existing administrator-only advisory Session activity, and the sign-out barrier rather than obsolete candidate instructions. AGENTS remains the policy entry point. No consumer edits, runtime/access changes, app version/build/cache changes, deployment or restart.
+The policy 1.4.0 baseline prepared in [PR #75](https://github.com/richard-mauri/homepage/pull/75) for [Issue #74](https://github.com/richard-mauri/homepage/issues/74) requires proportionate assessment of actual use, preservation of established decisions and mandatory in-place Markdown reconciliation for NEXT and FINISH. Known contradictions block successful completion unless the owner explicitly authorizes a specific exception. The standard Homepage documents distinguish verified personal/guest access from public supporting resources, describe existing administrator-only advisory Session activity and require sign-out before switching identity. This is a documentation-only change: application version 0.1.0, build counters, cache revisions and runtime/access behavior unchanged. See PR #75 for exact-head verification and integration/closure evidence.
 
-## Verification and next action
+## Outstanding work
 
-Review exact committed Markdown diff and CI in PR #75. Actual source routes/UI were inspected at the integration SHA; CI cannot establish live telemetry configuration, user access or Safari behavior. Owner review and explicit FINISH remain required. Docs-only handoff requires no build or restart. Consumer documentation reconciliation and historical branch cleanup remain separate scoped tasks; do not infer outstanding work from superseded historical proposals.
+No further implementation is authorized by this policy revision. Consumer documentation reconciliation and historical branch cleanup are separate scoped tasks. Verify current consumer Issues and PRs rather than infer pending requirements from historical proposals. Actual running telemetry configuration, deployed builds and Safari behavior have not been verified by this documentation work.
 
 ## Operational constraints
 
