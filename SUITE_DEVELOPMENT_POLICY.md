@@ -58,63 +58,7 @@ Use a new Issue-linked short-lived branch from the verified integration branch a
 
 ### Issue-linked branch names
 
-All six repositories, including Homepage, MUST name new Issue-linked development branches `feature/issue-N` for additive features or new requirements and `fix/issue-N` for corrective work, where N is the positive decimal number of the Issue in the owning repository (canonical regex `^(feature|fix)/issue-[1-9][0-9]*# Suite development policy
-
-**Policy version:** 1.5.0  
-**Authority:** [Homepage main](https://github.com/richard-mauri/homepage/blob/main/SUITE_DEVELOPMENT_POLICY.md)
-
-## 1. Authority and membership
-
-This is the sole shared development policy. Six independent applications, repositories, processes, data stores and deployment boundaries:
-
-| Application | Repository | Integration branch |
-|---|---|---|
-| Homepage | [homepage](https://github.com/richard-mauri/homepage) | main |
-| NewsGo | [newsgo](https://github.com/richard-mauri/newsgo) | main |
-| MauriStocks | [mauristocks](https://github.com/richard-mauri/mauristocks) | main |
-| ScraperGo | [scrapergo](https://github.com/richard-mauri/scrapergo) | main |
-| SailingGo | [pittsburg-saildata](https://github.com/richard-mauri/pittsburg-saildata) | main |
-| Sailing GPS Map | [sailing-gps-map](https://github.com/richard-mauri/sailing-gps-map) | gh-pages |
-
-Suite membership alone changes no runtime, login, launcher, hosting, storage or deployment behavior. Preserve each app's architecture, including Sailing GPS Map's static PWA, browser/offline storage and Cloudflare services.
-
-### Intended use and scope
-
-All six applications are private, noncommercial projects for the owner, friends and family. Commercial distribution, commercial product readiness and unrestricted public redistribution are not development objectives. Evaluate legal, licensing, security and architecture requirements proportionately to the actual intended use, access model and data flows. A service reachable from the public internet is not necessarily restricted to the intended audience; distinguish authenticated or otherwise restricted use from an anonymously accessible endpoint. Private/noncommercial use does not waive applicable law, licenses, attribution, redistribution conditions, privacy or source terms. Preserve existing security and per-user isolation; do not change access controls or publish data as an incidental policy change. Distinguish verified personal/guest application access from intentionally unauthenticated supporting resources (for example, approved map tiles and POI read APIs for Sailing GPS Map, health endpoints and sign-in/bootstrap resources). Document actual exceptions in the owning project's architecture; never infer anonymous access to protected application functions from those exceptions. Preserve Sailing GPS Map's established browser-local functionality.
-
-Reuse established data sources, existing implemented capabilities and accepted architecture within the approved scope. Do not reopen settled decisions, repeat completed evaluations, invent commercial requirements or expand coverage/features without material new evidence or explicit owner direction. If a concrete obligation or risk remains, identify the actual source, affected data/use, applicable requirement and least disruptive proportionate resolution; do not turn speculative commercial concerns into additional project requirements. Material scope changes still require owner authorization.
-
-Read the **full current merged Homepage main policy** before development. A proposal, cached copy or remembered version is not authoritative. Consumer AGENTS.md files link to it; never duplicate it. If access/provenance cannot be verified after bounded retries, stop changes/promotion; non-mutating diagnostics may continue. An explicit owner exception must be recorded in the Issue/PR; durable exceptions require a policy amendment.
-
-This policy governs shared workflow; local docs govern app-specific architecture, builds, tests and operations. If a local rule contradicts shared policy, shared policy prevails. Identify the exact conflicting instructions and resolution; if a genuine safety, scope or authority conflict remains, report the blocker and request a specific decision. Never silently ignore NEXT or invent ambiguity.
-
-## 2. Repository documents and agent bootstrap
-
-Every project maintains AGENTS.md (entry point), README.md (user behavior), ARCHITECTURE.md (implemented contracts), DEVELOPMENT.md (app-specific procedures), CURRENT_WORK.md (current checkpoint). Review all five in full and all affected supporting Markdown documents. Edit documents that require correction, not unaffected documents. History belongs in Git.
-
-### Mandatory documentation reconciliation
-
-**NEXT and FINISH both require Markdown documentation to be up to date AND reconciled, not merely appended.** Compare the documents with each other, actual source and configuration contracts, verified GitHub state and the latest explicit owner decisions. Replace or remove superseded requirements, rejected proposals, completed steps, obsolete commands, stale version/branch/status statements and resolved problems in place. Preserve current constraints, outstanding acceptance and unresolved decisions; distinguish implemented behavior, approved work, proposals and verified deployment. Retain only history essential to current operation or preventing a known regression; Git and Issue/PR history preserve the rest. Never leave conflicting instructions and expect the next agent to infer precedence from dates or appended notes.
-
-Reconcile the five standard documents as a set and affected supporting Markdown, including plans, API and acceptance guides. Update affected Issue/PR scope and acceptance metadata so it does not contradict the reconciled documents. Verify the resulting content and exact committed diff for cross-document consistency, current paths/links/commands, scope, source and verification evidence. Record which documents were corrected, which were checked and needed no change, and any remaining conflict or unreadable material. Any known contradiction, stale instruction, incomplete required review or unresolved inconsistency in the five standard documents or affected supporting Markdown blocks successful NEXT and FINISH unless the owner explicitly authorizes a specific documented exception. Agents must correct documentation to reflect verified implementation and owner decisions; this is mandatory documentation work within NEXT and FINISH, not new runtime scope. Do not change runtime behavior merely to make documentation consistent. If evidence or owner intent is genuinely insufficient, report the exact conflict and blocker; do not unilaterally defer it as unrelated. Passing CI is not proof of documentation reconciliation.
-
-Every development Issue MUST include the following bootstrap, with actual PR/branch links as soon as they exist:
-
-> Read and follow the [current Homepage suite policy](https://github.com/richard-mauri/homepage/blob/main/SUITE_DEVELOPMENT_POLICY.md). Read this Issue, its linked active PR and discussion, and the five project documents from the active branch, especially CURRENT_WORK.md. Reconcile source, commits, CI, owner decisions and next actions. Resume unfinished authorized work; disclose blockers.
->
-> Active PR: (link or not yet created). Development branch: (link or not yet created).
-
-The owner's instruction **`Read and follow <Issue URL>`** is sufficient to initiate BEGIN or recover an interrupted session. It does not authorize new scope or promotion.
-
-CURRENT_WORK.md is persistent working memory, not an archive. Rewrite the current snapshot as work progresses rather than accumulating phase narratives. Keep one factual snapshot: objective, approved scope, Issue/PR/branch/base, implementation and affected files, decisions/owner feedback, failed approaches to avoid, verification/CI, unresolved problems, exact next action, safety constraints and approval boundary. Record material progress before moving on; commit/push checkpoint updates with the associated work, including interrupted or failed work. Do not embed secrets. Record CI evidence by actual tested SHA; a checkpoint commit does not inherit a green run from its parent. Keep terminal CI result in PR metadata if recording it in the checkpoint would trigger an endless new-head cycle; the checkpoint must direct the next agent to that exact-head evidence.
-
-## 3. Shared execution and safety
-
-The remote agent uses approved GitHub connector operations; the owner operates the actual Mac checkout, browser, data and services. Lack of access to that Mac, a clone or staging area alone is not a blocker. Disclose unavailable checks. Never claim a local test ran unless observed. The owner checks dirty/untracked/unpushed work before checkout and performs applicable acceptance.
-
-Use Go for new backend services, utilities, data acquisition, conversion and CLI tools; JavaScript/HTML/CSS for browser work. No Python development or helpers without explicit owner approval. Prefer standard libraries/existing tools; new dependencies or toolchain installation/reconfiguration require demonstrated need and owner approval where toolchain changes are involved. Containers and isolated environments are permitted.
-
-). Classify policy/documentation work by purpose: new requirements use feature, correction of existing requirements or documentation uses fix. No other development prefix without owner agreement. Put descriptions in Issue/PR titles, not branch names. Before creation, validate the name, verify the Issue exists and is open in that repository (not a PR), verify the integration SHA, and check for an existing related branch/PR. Before proceeding, verify the PR head, owning repository and integration base; include a standalone `Refs #N` line (or `Closes #N` when completion is appropriate) in the PR description and link the branch/PR in the Issue bootstrap. CI may validate the same association independently.
+All six repositories, including Homepage, MUST name new Issue-linked development branches `feature/issue-N` for additive features or new requirements and `fix/issue-N` for corrective work, where N is the positive decimal number of the Issue in the owning repository (canonical regex `^(feature|fix)/issue-[1-9][0-9]*$`). Classify policy/documentation work by purpose: new requirements use feature, correction of existing requirements or documentation uses fix. No other development prefix without owner agreement. Put descriptions in Issue/PR titles, not branch names. Before creation, validate the name, verify the Issue exists and is open in that repository (not a PR), verify the integration SHA, and check for an existing related branch/PR. Before proceeding, verify the PR head, owning repository and integration base; include a standalone `Refs #N` line (or `Closes #N` when completion is appropriate) in the PR description and link the branch/PR in the Issue bootstrap. CI may validate the same association independently.
 
 Existing active branches/PRs at adoption, integration branches (main or gh-pages), and retained historical/archive/release branches are exempt from renaming or deletion. Record any grandfathered active PR by exact branch and PR/Issue in the owning repository's adoption evidence; never use a historical branch for new development. Legitimate non-development branches/automation are not Issue-linked development; if they need to open integration PRs, document narrowly scoped owner-approved exceptions (exact purpose and branch/PR or verified automation identity) before configuring a check. Do not allow generic prefix bypasses. No bulk renaming or deletion.
 
